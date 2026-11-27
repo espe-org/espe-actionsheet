@@ -6,7 +6,8 @@ import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native
 
 interface IActionSheetOverlayModalProps {
   title: string | { header: string; text: string; };
-  buttons: { text: string; description?: string; onPress: () => void }[];
+  // style: 'destructive' — пункт, который что-то удаляет или открепляет, красным
+  buttons: { text: string; description?: string; style?: 'default' | 'destructive'; onPress: () => void }[];
   visible: boolean;
   hide: () => void;
   selected?: number;
@@ -52,6 +53,9 @@ const ActionSheetOverlayModal: React.FunctionComponent<IActionSheetOverlayModalP
     },
     get grayColor() {
       return this.dark ? '#BABABA' : '#999999'
+    },
+    get errorColor() {
+      return this.dark ? '#E78080' : '#CC0000'
     },
     get borderColor() {
       return this.dark ? '#313131' : '#DDDDDD'
@@ -110,9 +114,11 @@ const ActionSheetOverlayModal: React.FunctionComponent<IActionSheetOverlayModalP
           style={{
             fontSize: 15 * AppConfig.scale,
             fontFamily: 'TTNorms-Medium',
-            color: menuTint
-              ? AppConfig.mainColor
-              : AppConfig.plainColor,
+            color: button.style === 'destructive'
+              ? AppConfig.errorColor
+              : menuTint
+                ? AppConfig.mainColor
+                : AppConfig.plainColor,
             textAlign: selected !== undefined && selected !== null ? 'left' : 'center'
           }}
         >
@@ -123,9 +129,11 @@ const ActionSheetOverlayModal: React.FunctionComponent<IActionSheetOverlayModalP
             style={{
               fontSize: 11 * AppConfig.scale,
               fontFamily: 'TTNorms-Regular',
-              color: menuTint
-                ? AppConfig.mainColor
-                : AppConfig.grayColor,
+              color: button.style === 'destructive'
+                ? AppConfig.errorColor
+                : menuTint
+                  ? AppConfig.mainColor
+                  : AppConfig.grayColor,
               textAlign: selected !== undefined && selected !== null ? 'left' : 'center'
             }}
           >

@@ -115,6 +115,11 @@ class ActionSheet extends React.Component<IActionSheetProps> {
         id: index.toString(),
         title: a.text,
         subtitle: a.description,
+        // Красный пункт: на iOS — системный destructive, на Android — цвет
+        ...(a.style === 'destructive' && {
+          attributes: { destructive: true },
+          titleColor: this.AppConfig.dark ? '#E78080' : '#CC0000',
+        }),
       }
 
       // if (this.props.selected) {
