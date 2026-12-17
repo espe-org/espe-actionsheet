@@ -1,8 +1,8 @@
-import DeviceInfo from 'react-native-device-info'
 import Modal from './Modal'
 import Radio from './Radio'
-import React, { useEffect, useRef } from 'react'
+import React, { useContext, useEffect, useRef } from 'react'
 import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { initialWindowMetrics, SafeAreaInsetsContext } from 'react-native-safe-area-context'
 
 interface IActionSheetOverlayModalProps {
   title: string | { header: string; text: string; };
@@ -20,28 +20,18 @@ interface IActionSheetOverlayModalProps {
 }
 
 const ActionSheetOverlayModal: React.FunctionComponent<IActionSheetOverlayModalProps> = ({ buttons, title, visible, hide, selected, forceModal, scrollToIndex, throttled, isDarkMode, mainColor, menuTint }) => {
+  const insets = useContext(SafeAreaInsetsContext)
   const AppConfig = {
     iOS: Platform.OS === 'ios',
     android: Platform.OS === 'android',
     // @ts-ignore
     mac: Platform.isMacCatalyst,
-    // Незнакомый библиотеке iPhone (getModel() отдаёт голое "iPhone") новее её
-    // списка, а все iPhone после SE 3 (2022) с чёлкой или Dynamic Island.
-    hasNotch:
-      DeviceInfo.hasNotch() ||
-      (Platform.OS === 'ios' && DeviceInfo.getModel() === 'iPhone'),
+    // iPhone и iPad без кнопки «Домой»: снизу полоска жеста
+    hasHomeIndicator:
+      Platform.OS === 'ios' &&
+      Math.max(insets?.bottom ?? 0, initialWindowMetrics?.insets.bottom ?? 0) > 0,
     dark: isDarkMode,
     scale: 1,
-    getDeviceId: DeviceInfo.getDeviceId(),
-    get isFaceIDPad() {
-      if (this.getDeviceId.substring(0, 4) === 'iPad') {
-        if (Number(this.getDeviceId.substring(4, 5)) > 7 || Number(this.getDeviceId.substring(4, 6)) > 12) {
-          return true
-        }
-        return false
-      }
-      return false
-    },
     get mainColor() {
       return mainColor || (this.dark ? '#87DC84' : '#049A00')
     },
@@ -226,7 +216,7 @@ const ActionSheetOverlayModal: React.FunctionComponent<IActionSheetOverlayModalP
       style={{
         margin: 28,
         elevation: 2,
-        marginBottom: (AppConfig.hasNotch || AppConfig.isFaceIDPad || AppConfig.android) ? 20 : 0,
+        marginBottom: (AppConfig.hasHomeIndicator || AppConfig.android) ? 20 : 0,
         width: 200,
         alignSelf: 'center',
         justifyContent: 'center',
