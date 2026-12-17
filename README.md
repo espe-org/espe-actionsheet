@@ -5,7 +5,7 @@ custom ActionSheet
 ## Installation
 
 ```sh
-npm install espe-actionsheet @react-native-menu/menu react-native-device-info react-native-modal
+npm install espe-actionsheet @react-native-menu/menu react-native-device-info
 ```
 
 These are peer dependencies: the app must provide a single copy of each. A private copy of a

@@ -1,5 +1,5 @@
 import DeviceInfo from 'react-native-device-info'
-import Modal from 'react-native-modal'
+import Modal from './Modal'
 import Radio from './Radio'
 import React, { useEffect, useRef } from 'react'
 import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
@@ -220,10 +220,8 @@ const ActionSheetOverlayModal: React.FunctionComponent<IActionSheetOverlayModalP
 
   return (
     <Modal
-      animationIn='zoomIn'
-      animationOut='zoomOut'
+      animation='zoom'
       isVisible={visible}
-      useNativeDriver={false}
       backdropOpacity={0}
       style={{
         margin: 28,
